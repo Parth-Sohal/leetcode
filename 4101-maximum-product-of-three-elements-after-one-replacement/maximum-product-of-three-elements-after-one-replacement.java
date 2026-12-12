@@ -1,15 +1,23 @@
 class Solution {
     public long maxProduct(int[] nums) {
-        
-        Arrays.sort(nums);
 
-        long prod =  100000 ; 
-        int n = nums.length ; 
+        int max1 = 0 , max2 = 0  ; 
 
-        long a = prod * Math.abs(nums[n-1]) * Math.abs(nums[n-2]);
-        long b = prod * Math.abs(nums[0]) * Math.abs(nums[n-1]);
-        long c = prod * Math.abs(nums[0]) * Math.abs(nums[1]);
+        for(int i : nums ){
 
-        return Math.max(a , Math.max(b,c)); 
+            int val = Math.abs(i);
+
+            if(val > max1){
+                max2 = max1 ; 
+                max1 = val ;
+            }
+            else if( val > max2 ){
+                max2 = val ;
+            }
+
+        }
+
+        return (long)(100000L * max1 * max2) ; 
+
     }
 }
